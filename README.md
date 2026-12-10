@@ -2,16 +2,7 @@
 
 Extensão para navegadores Chromium (Chrome, Edge, Brave) que adiciona uma **timeline interativa**, **áudio automático** e **botão de download (com áudio)** exclusivamente no **Instagram** (`instagram.com`).
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="https://raw.githubusercontent.com/andreyquerino/insta-timeline/refs/heads/main/midias/popup.png" alt="Descrição da imagem" width="100%" />
-    </td>
-    <td align="center" width="50%">
-      <video src="https://raw.githubusercontent.com/andreyquerino/insta-timeline/midias/video.mp4" controls width="100%"></video>
-    </td>
-  </tr>
-</table>
+https://github.com/user-attachments/assets/9c279d71-45f7-4eea-8b7d-247adc9fe49c
 
 ---
 
@@ -23,6 +14,8 @@ Extensão para navegadores Chromium (Chrome, Edge, Brave) que adiciona uma **tim
 - **Download de mídias:** botão de download no canto superior direito de vídeos, Reels (com áudio) e imagens do feed/posts.
 - **Popup de configurações:** ative ou desative individualmente a timeline, o contador de tempo, o áudio automático e o botão de download em tempo real.
 - **Restrita ao Instagram:** roda apenas em `https://www.instagram.com/*` e `https://instagram.com/*`.
+
+<img width="303" height="325" alt="popup" src="https://github.com/user-attachments/assets/0b973161-f70a-4610-8556-059f0abe8ce2" />
 
 ---
 
