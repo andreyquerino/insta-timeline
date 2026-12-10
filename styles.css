@@ -1,0 +1,150 @@
+#instatimeline-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+
+.instatimeline-container {
+  position: fixed;
+  height: 24px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8px 4px 8px;
+  box-sizing: border-box;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+}
+
+.instatimeline-container.instatimeline-hidden,
+.instatimeline-container.instatimeline-unavailable {
+  display: none !important;
+}
+
+.instatimeline-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: height 0.12s ease;
+}
+
+.instatimeline-container:hover .instatimeline-track,
+.instatimeline-container.instatimeline-dragging .instatimeline-track {
+  height: 7px;
+}
+
+.instatimeline-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+  pointer-events: none;
+}
+
+.instatimeline-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.12s ease;
+  pointer-events: none;
+}
+
+.instatimeline-container:hover .instatimeline-thumb,
+.instatimeline-container.instatimeline-dragging .instatimeline-thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.instatimeline-time {
+  position: absolute;
+  right: 10px;
+  bottom: 18px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.instatimeline-container:hover .instatimeline-time,
+.instatimeline-container.instatimeline-dragging .instatimeline-time {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.instatimeline-download-btn {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  opacity: 0.72;
+  transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.instatimeline-download-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+}
+
+.instatimeline-download-btn.instatimeline-hidden {
+  display: none !important;
+}
+
+.instatimeline-download-btn.is-busy {
+  opacity: 1;
+  cursor: wait;
+}
+
+.instatimeline-download-btn.is-done {
+  opacity: 1;
+  background: #16a34a;
+}
+
+.instatimeline-download-btn.is-error {
+  opacity: 1;
+  background: #dc2626;
+}
+
+.instatimeline-download-btn svg {
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
