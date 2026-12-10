@@ -2,7 +2,7 @@
 
 Extensão para navegadores Chromium (Chrome, Edge, Brave) que adiciona uma **timeline interativa**, **áudio automático** e **botão de download (com áudio)** exclusivamente no **Instagram** (`instagram.com`).
 
-https://github.com/user-attachments/assets/9c279d71-45f7-4eea-8b7d-247adc9fe49c
+https://github.com/user-attachments/assets/53cdda39-a7c4-4918-adad-3edab6f242f7
 
 ---
 
