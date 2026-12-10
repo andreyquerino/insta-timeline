@@ -5,10 +5,10 @@ Extensão para navegadores Chromium (Chrome, Edge, Brave) que adiciona uma **tim
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="https://github.com/andreyquerino/insta-timeline/midias/popup.png" alt="Descrição da imagem" width="100%" />
+      <img src="https://raw.githubusercontent.com/andreyquerino/insta-timeline/refs/heads/main/midias/popup.png" alt="Descrição da imagem" width="100%" />
     </td>
     <td align="center" width="50%">
-      <video src="https://github.com/andreyquerino/insta-timeline/midias/video.mp4" controls width="100%"></video>
+      <video src="https://raw.githubusercontent.com/andreyquerino/insta-timeline/midias/video.mp4" controls width="100%"></video>
     </td>
   </tr>
 </table>
