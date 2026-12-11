@@ -516,6 +516,8 @@
 
     let isDragging = false;
     let lastAttemptedSrc = null;
+    let autoPlayedForSrc = null;
+    let hiddenSince = 0;
     let autoPlayInFlight = false;
 
     function tryAutoUnmute() {
@@ -526,10 +528,17 @@
 
     function attemptAutoPlayAndUnmute(visibleRect) {
       if (!visibleRect) {
-        userPausedVideos.delete(video);
-        lastAttemptedSrc = null;
+        if (!hiddenSince) {
+          hiddenSince = Date.now();
+        } else if (Date.now() - hiddenSince > 300) {
+          userPausedVideos.delete(video);
+          lastAttemptedSrc = null;
+          autoPlayedForSrc = null;
+        }
         return;
       }
+
+      hiddenSince = 0;
 
       const fullH = visibleRect.fullRect ? visibleRect.fullRect.height : visibleRect.height;
       const enoughInView = visibleRect.height >= Math.min(180, fullH * 0.4);
@@ -555,11 +564,13 @@
 
       if (
         settings.autoPlay &&
+        autoPlayedForSrc !== srcKey &&
         video.paused &&
         !video.ended &&
         !userPausedVideos.has(video) &&
         !autoPlayInFlight
       ) {
+        autoPlayedForSrc = srcKey;
         autoPlayInFlight = true;
         if (settings.autoUnmute && !userMutedVideos.has(video)) {
           lastAutoUnmuteAttemptTime = Date.now();
@@ -1027,6 +1038,8 @@
     }
   };
   window.addEventListener("pointerdown", onUserGesture, { capture: true, passive: true });
+  window.addEventListener("pointerup", onUserGesture, { capture: true, passive: true });
+  window.addEventListener("click", onUserGesture, { capture: true, passive: true });
   window.addEventListener("keydown", onUserGesture, { capture: true, passive: true });
 
   window.addEventListener("scroll", syncAll, { capture: true, passive: true });
